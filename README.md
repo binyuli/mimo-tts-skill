@@ -15,7 +15,7 @@
 ### 1. 克隆项目
 
 ```bash
-git clone https://github.com/your-username/mimo-tts-skill.git
+git clone https://github.com/binyuli/mimo-tts-skill.git
 cd mimo-tts-skill
 ```
 
