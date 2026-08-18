@@ -12,40 +12,40 @@
 
 ## 📦 安装
 
-### 1. 克隆项目
+### 方式一：一键安装（推荐）
 
 ```bash
+# 克隆项目到 Claude Code skills 目录
+git clone https://github.com/binyuli/mimo-tts-skill.git ~/.claude/skills/mimo-tts
+
+# 安装依赖
+pip install openai
+
+# 配置 API Key
+cp ~/.claude/skills/mimo-tts/.env.example ~/.claude/skills/mimo-tts/.env.mimo
+# 编辑 ~/.claude/skills/mimo-tts/.env.mimo，填入你的 API Key
+```
+
+### 方式二：手动安装
+
+```bash
+# 1. 克隆项目
 git clone https://github.com/binyuli/mimo-tts-skill.git
 cd mimo-tts-skill
-```
 
-### 2. 安装依赖
-
-```bash
+# 2. 安装依赖
 pip install openai
-```
 
-### 3. 配置 API Key
-
-1. 访问 [Xiaomi MiMo 开放平台](https://platform.xiaomimimo.com/console/api-keys) 获取 API Key
-2. 复制 `.env.example` 为 `.env.mimo`
-3. 填入你的 API Key
-
-```bash
+# 3. 配置 API Key
 cp .env.example .env.mimo
 # 编辑 .env.mimo 文件，填入你的 API Key
-```
 
-### 4. 安装 Claude Code Skill
-
-将 `commands/mimo-tts.md` 复制到你的 Claude Code 命令目录：
-
-```bash
+# 4. 复制到 Claude Code skills 目录
 # macOS/Linux
-cp commands/mimo-tts.md ~/.claude/commands/
+cp -r . ~/.claude/skills/mimo-tts
 
-# Windows
-copy commands\mimo-tts.md %USERPROFILE%\.claude\commands\
+# Windows (PowerShell)
+Copy-Item -Recurse . $env:USERPROFILE\.claude\skills\mimo-tts
 ```
 
 ## 🚀 使用方法
@@ -184,15 +184,16 @@ python mimo-tts.py "你好世界" --mode clone --clone /path/to/reference.wav
 
 ## 📁 项目结构
 
+安装后的目录结构：
+
 ```
-mimo-tts-skill/
-├── README.md           # 项目文档
-├── mimo-tts.py         # 主脚本
-├── .env.example        # 环境变量示例
-├── .env.mimo           # 你的 API Key（不要提交到 Git）
-├── .gitignore          # Git 忽略规则
-└── commands/
-    └── mimo-tts.md     # Claude Code Skill 文件
+~/.claude/skills/mimo-tts/
+├── SKILL.md           # Skill 说明文档
+├── mimo-tts.py        # 主脚本
+├── .env.mimo          # 你的 API Key（不要提交到 Git）
+├── .env.example       # 环境变量示例
+├── CREDENTIALS.md     # 凭证说明
+└── .gitignore         # Git 忽略规则
 ```
 
 ## ⚠️ 注意事项
